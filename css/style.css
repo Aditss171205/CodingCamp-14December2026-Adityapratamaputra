@@ -1,0 +1,563 @@
+/* ==========================================================================
+   Todo List Life Dashboard — design tokens
+   Single stylesheet for the whole app. Component rules consume only the
+   custom properties defined here; both themes define the identical role
+   set so no component needs theme-specific rules.
+   ========================================================================== */
+
+:root {
+  /* --- Typography ------------------------------------------------------- */
+  /* One system font stack shared by every text step. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+
+  /* Named steps: display (clock), heading (card titles), body, caption. */
+  --text-display-size: 56px;
+  --text-display-weight: 700;
+  /* Narrow-viewport step for the same display token: keeps the clock and
+     timer display inside the card on phones without ad-hoc component
+     values. Redefined (not re-declared per theme) inside the reflow
+     breakpoint below. */
+  --text-display-line-height: 1.1;
+
+  --text-heading-size: 18px;
+  --text-heading-weight: 600;
+  --text-heading-line-height: 1.3;
+
+  --text-body-size: 15px;
+  --text-body-weight: 400;
+  --text-body-line-height: 1.5;
+
+  --text-caption-size: 13px;
+  --text-caption-weight: 500;
+  --text-caption-line-height: 1.4;
+
+  /* --- Spacing ladder ---------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+
+  /* --- Radii -------------------------------------------------------------- */
+  /* Exactly two corner tokens: controls (buttons, inputs, chips) and cards. */
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  /* --- Layout tokens ------------------------------------------------------ */
+  --app-max-width: 960px;
+  --page-padding: var(--space-5);
+  --dialog-width: calc(var(--space-5) * 16);
+
+  /* --- Control metrics ---------------------------------------------------- */
+  /* One shared control height for buttons, inputs, selects, and link chips,
+     derived from the spacing ladder (space-5 + space-4 = 40px). */
+  --control-height: calc(var(--space-5) + var(--space-4));
+  --control-padding-inline: var(--space-3);
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: var(--space-1);
+
+  /* --- Color roles (light theme) ------------------------------------------ */
+  --color-bg: #f3f5fa;
+  --color-card-bg: #ffffff;
+  --color-input-bg: #ffffff;
+  --color-text: #1b2233;
+  --color-text-muted: #5c6575;
+  --color-border: #dbe1ec;
+  --color-accent: #4f46e5;
+  --color-accent-text: #ffffff;
+  --color-danger: #c93c3c;
+  --color-success: #1f8a54;
+  --color-accent-glow: rgba(79, 70, 229, 0.35);
+  --color-scrim: rgba(20, 26, 40, 0.45);
+
+  /* --- Shadows ------------------------------------------------------------- */
+  --shadow-card: 0 1px 2px rgba(20, 26, 40, 0.06), 0 4px 12px rgba(20, 26, 40, 0.05);
+  --shadow-floating: 0 8px 24px rgba(20, 26, 40, 0.16), 0 2px 6px rgba(20, 26, 40, 0.10);
+
+  /* --- Interaction polish tokens ------------------------------------------- */
+  /* Duration sits inside the mandated 120-200 ms hover window. Shadows are
+     derived from the spacing ladder and the accent glow color role. */
+  --transition-duration: 160ms;
+  --transition-timing: ease;
+  --color-accent-hover: #3f37c9;
+  --color-accent-soft: #eceafd;
+  --shadow-hover: 0 var(--space-1) var(--space-4) var(--color-accent-glow);
+  --shadow-focus: 0 0 var(--space-2) var(--color-accent-glow);
+
+  color-scheme: light;
+}
+
+/* --- Dark theme -------------------------------------------------------------
+   Overrides the identical custom-property names; component rules never branch
+   on theme. Values keep a dark ground, light text, and adjusted accent,
+   borders, and shadows so both themes stay readable.
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] {
+  --color-bg: #0e1320;
+  --color-card-bg: #171e2e;
+  --color-input-bg: #0b101c;
+  --color-text: #e7ecf5;
+  --color-text-muted: #96a0b5;
+  --color-border: #2a3346;
+  --color-accent: #818cf8;
+  --color-accent-text: #0e1320;
+  --color-danger: #f28b8b;
+  --color-success: #4ade80;
+  --color-accent-glow: rgba(129, 140, 248, 0.32);
+  --color-scrim: rgba(0, 0, 0, 0.60);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --shadow-floating: 0 8px 24px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.40);
+
+  /* Dark-theme interaction polish tokens: same names, darker soft tint and
+     a lighter hover accent so the accent text role stays readable. */
+  --transition-duration: 160ms;
+  --transition-timing: ease;
+  --color-accent-hover: #9aa6fc;
+  --color-accent-soft: #1e2745;
+  --shadow-hover: 0 var(--space-1) var(--space-4) var(--color-accent-glow);
+  --shadow-focus: 0 0 var(--space-2) var(--color-accent-glow);
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Base consumption of the tokens (reset, body type, and colors).
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* ==========================================================================
+   Component layer — token consumption only.
+   Every rule below draws colors, spacing, radii, shadows, typography, and
+   interaction timing from the token blocks above. Motion is limited to
+   color/shadow transitions triggered by :hover/:focus and user-driven state
+   changes; there are no keyframes and nothing animates on load paths.
+   ========================================================================== */
+
+/* --- App shell ---------------------------------------------------------- */
+
+.app {
+  max-width: var(--app-max-width);
+  margin-inline: auto;
+  padding: var(--page-padding);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  margin-block-end: var(--space-5);
+  /* Accent hero: token-built gradient from the soft accent tint into the
+     card background, framed with the shared card chrome. */
+  background-image: linear-gradient(
+    135deg,
+    var(--color-accent-soft),
+    var(--color-card-bg)
+  );
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Header buttons (name, theme toggle) read as quiet ghost controls on the
+   tinted hero so the clock stays the focal point. */
+.header-actions .button {
+  color: var(--color-text);
+  background-color: var(--color-card-bg);
+}
+
+.clock-time {
+  margin: 0;
+  font-size: var(--text-display-size);
+  font-weight: var(--text-display-weight);
+  line-height: var(--text-display-line-height);
+  color: var(--color-accent);
+}
+
+.clock-date,
+.clock-greeting {
+  margin: 0;
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+  color: var(--color-text-muted);
+}
+
+/* --- Card grid ----------------------------------------------------------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: var(--space-4);
+  align-items: start;
+}
+
+/* Markup order is timer, todo, links: timer and todo sit side by side on
+   the first row, and the links card spans both columns beneath them. */
+.links-card {
+  grid-column: 1 / -1;
+}
+
+/* Single-column reflow below the breakpoint; same gap token as the grid.
+   The display type step shrinks to its narrow size so the HH:MM:SS clock
+   never exceeds the card width on phone viewports. */
+@media (max-width: 640px) {
+  :root {
+    --text-display-size: 40px;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .links-card {
+    grid-column: auto;
+  }
+}
+
+/* --- Cards (timer, todo, links) and the name dialog ---------------------- */
+
+.card,
+.name-dialog {
+  padding: var(--space-4);
+  background-color: var(--color-card-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* The dialog is a floating surface: identical chrome, floating shadow. */
+.name-dialog {
+  box-shadow: var(--shadow-floating);
+  width: min(var(--dialog-width), 100% - (2 * var(--page-padding)));
+  margin: auto;
+}
+
+.name-dialog::backdrop {
+  background-color: var(--color-scrim);
+}
+
+/* One shared card-heading rule for every card title. */
+.card-title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-heading-size);
+  font-weight: var(--text-heading-weight);
+  line-height: var(--text-heading-line-height);
+}
+
+.name-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.name-label {
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  color: var(--color-text-muted);
+}
+
+/* --- Shared control base: buttons, inputs, selects, link chips ------------ */
+
+.button,
+.input,
+.select,
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height);
+  padding-inline: var(--control-padding-inline);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+  color: var(--color-text);
+  background-color: var(--color-input-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  /* Short color/shadow-only transition shared by every interactive control;
+     no transform or motion runs on load paths. */
+  transition-property: color, background-color, border-color, box-shadow,
+    outline-color;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: var(--transition-timing);
+}
+
+.button {
+  justify-content: center;
+  color: var(--color-accent-text);
+  background-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/* Secondary/row affordances (task edit/delete, chip remove) keep the shared
+   height, border, radius, and font, but read as quiet controls. */
+.button-ghost {
+  color: var(--color-text);
+  background-color: var(--color-card-bg);
+}
+
+/* --- Hover feedback (buttons, chips, theme toggle) ------------------------ */
+
+.button:hover {
+  background-color: var(--color-accent-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+.button-ghost:hover,
+.header-actions .button:hover,
+.chip-link:hover {
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.input {
+  width: 100%;
+  /* Lets flex children (form rows) shrink the input below its intrinsic
+     size-attribute width instead of overflowing the card. */
+  min-width: 0;
+}
+
+/* One keyboard focus treatment for every interactive control, both themes.
+   The accent outline carries the ring; the accent-glow shadow transitions
+   in so keyboard focus is visibly distinct from pointer hover. */
+.button:focus-visible,
+.input:focus-visible,
+.select:focus-visible,
+.chip-link:focus-visible,
+.task-check:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-accent);
+  outline-offset: var(--focus-ring-offset);
+  box-shadow: var(--shadow-focus);
+}
+
+.task-check {
+  flex: 0 0 auto;
+  width: var(--space-4);
+  height: var(--space-4);
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+/* --- Timer card ----------------------------------------------------------- */
+
+.timer-display {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-display-size);
+  font-weight: var(--text-display-weight);
+  line-height: var(--text-display-line-height);
+  /* State changes (start/stop) animate color and the accent glow only. */
+  transition-property: color, text-shadow;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: var(--transition-timing);
+}
+
+/* Running session: accent color with a subtle glow built from the accent
+   glow token; the completed moment signals with the success role. */
+.timer-display.is-running {
+  color: var(--color-accent);
+  text-shadow: 0 0 var(--space-4) var(--color-accent-glow);
+}
+
+.timer-display.is-done {
+  color: var(--color-success);
+}
+
+.timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.timer-duration {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-text-muted);
+}
+
+/* Width derived from the spacing ladder (16px x 5 = 80px) so the minutes
+   field fits three-digit clamped values without an ad-hoc component value. */
+#timer-minutes {
+  width: calc(var(--space-4) * 5);
+}
+
+/* --- Todo card ------------------------------------------------------------ */
+
+.todo-form,
+.link-form {
+  display: flex;
+  align-items: center;
+  /* Wrapping keeps inputs and their submit buttons reachable in the
+     single-column layout instead of overflowing the card. */
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.todo-form .input {
+  flex: 1 1 auto;
+}
+
+.link-form #link-name {
+  flex: 1 1 auto;
+}
+
+.link-form #link-url {
+  flex: 2 1 auto;
+}
+
+.todo-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+
+.todo-sort-label {
+  font-size: var(--text-caption-size);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-text-muted);
+}
+
+/* Task rows and chip rows: one shared vertical rhythm between list items. */
+.todo-list,
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-list {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.task-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  /* Long unbroken task text (URLs, long words) wraps within the row. */
+  overflow-wrap: anywhere;
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+}
+
+/* Done tasks read as muted and struck through. */
+.task-done .task-label {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+/* --- Card footers, feedback, and empty states ------------------------------ */
+
+/* Feedback lines are designed inline components: an accent-barred soft pill
+   in caption type. The row keeps its reserved space; :empty hides the pill
+   while a message is absent so cards never shift when feedback appears. */
+.feedback {
+  display: inline-block;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-caption-size);
+  font-weight: var(--text-caption-weight);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-text-muted);
+  background-color: var(--color-accent-soft);
+  border-inline-start: var(--focus-ring-width) solid var(--color-accent);
+  border-radius: var(--radius-control);
+}
+
+.feedback:empty {
+  visibility: hidden;
+}
+
+.todo-counters {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-caption-size);
+  font-weight: var(--text-caption-weight);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-text-muted);
+}
+
+/* Empty states are designed components: dashed-border quiet panels with
+   centered caption copy, matching the control radius and input surface. */
+.empty-state {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-3);
+  font-size: var(--text-caption-size);
+  font-weight: var(--text-caption-weight);
+  line-height: var(--text-caption-line-height);
+  color: var(--color-text-muted);
+  background-color: var(--color-input-bg);
+  border: var(--border-width) dashed var(--color-border);
+  border-radius: var(--radius-control);
+  text-align: center;
+}
+
+/* --- Link chips ----------------------------------------------------------- */
+
+.link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  /* A chip never grows past its row; the anchor then breaks its label. */
+  max-width: 100%;
+}
+
+.chip-link {
+  text-decoration: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* The chip container mirrors the anchor hover so the whole chip responds. */
+.link-chip:hover .chip-link {
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

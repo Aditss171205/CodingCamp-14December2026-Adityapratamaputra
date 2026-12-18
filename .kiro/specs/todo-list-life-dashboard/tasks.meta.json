@@ -1,0 +1,155 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Update the Clock module's render call in `js/app.js` so the header time formats as zero-padded HH:MM:SS (include `second: \"2-digit\"` alongside two-digit hour and minute) while keeping the existing one-second update interval. _Requirements: 1.1_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558642879
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558661023
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558831581
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558993316
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559044139
+      }
+    ],
+    "2.1 Refactor the token blocks in `css/style.css` (`:root` and `html[data-theme=\"dark\"]`) into the full role set defined by the Visual Design System: color roles for both themes, a fixed spacing ladder, control and card radii, card and floating shadows, and the display/heading/body/caption typography steps. _Requirements: 8.3, 8.5_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558645045
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558661418
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558770648
+      }
+    ],
+    "2.2 Rewrite component rules to consume only tokens: shared base styling for buttons, inputs, selects, and link chips (uniform height, border, focus ring, font), and identical padding, gap, border, radius, shadow, and heading rules across the timer, to-do, and links cards plus the name dialog, in both the two-column grid and its single-column reflow. _Requirements: 8.5, 8.4_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558649078
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559055530
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559144151
+      }
+    ],
+    "2.3 Implement the polish layer in `css/style.css` using tokens only: accent header treatment for the clock/greeting hero, hover states with short (120–200 ms) color/shadow transitions on buttons, chips, and the theme toggle, accent focus rings for keyboard users, accent-and-glow styling for the running timer display, strike-through and muted styling for done tasks, and styled feedback and empty-state components; no load-path animations. _Requirements: 8.6, 8.1, 8.2_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558649417
+      }
+    ],
+    "3.1 Verify the single-column layout below the breakpoint reflows with the same spacing tokens and remains fully usable, with no horizontal overflow. _Requirements: 8.4_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558649633
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559307793
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559394881
+      }
+    ],
+    "3.2 Execute the design document's manual verification checklist items 1 through 11 in Chrome, Firefox, and one WebKit-family browser: clock seconds ticking, greeting and name persistence, timer start/stop/reset/duration and completion, task add/edit/done/delete with duplicate rejection and all sort modes persisted, quick-link normalization/duplicate rejection/removal/persistence and empty state, theme switching and OS-preference fallback, storage resilience in a private window, and the token-discipline and polish review across both themes. _Requirements: 1.1–1.6, 2.1–2.6, 3.1–3.10, 4.1–4.7, 5.1–5.3, 6.1–6.3, 7.1–7.4, 8.1–8.6_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558649859
+      }
+    ],
+    "0.1 Create `index.html` and `js/app.js` implementing the vanilla single-page Dashboard exactly as the design document specifies: static markup for the header region (clock, date, greeting, name button/dialog, theme toggle), timer card (duration input, MM:SS display, start/stop/reset), todo card (add form, sort select, task rows with checkbox, inline-edit label, edit/delete affordances, counters), and links card (add form, link chips with remove buttons, empty state); plus the `js/app.js` IIFE modules `Store`/`KEYS` (defensive get/set with typed fallbacks), `Clock` (immediate render then one-second interval, time formatted zero-padded HH:MM:SS via `second: \"2-digit\"`), `Name` (dialog with `window.prompt` fallback), `Theme` (saved choice, else `prefers-color-scheme`, toggle persists), `Timer` (timestamp-based countdown, persisted minutes clamped 1-120, completion beep in try/catch), `Todos` (add/edit/done/delete/sort/persist with case-insensitive duplicate rejection and inline auto-clearing feedback), and `Links` (URL normalization to HTTPS, `new URL` validation, URL-duplicate rejection, chip removal, persistence), storing under the namespaced keys `tld.todos`, `tld.links`, `tld.name`, `tld.theme`, `tld.minutes`, `tld.sort`, with a boot sequence invoking each module once. No build step, no test setup, exactly one JS file in `js/`. _Requirements: 1.1-1.6, 2.1-2.6, 3.1-3.10, 4.1-4.7, 5.1-5.3, 6.1-6.3, 7.1-7.3, 8.1-8.2_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558836059
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558851147
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797558986338
+      }
+    ],
+    "2.3 Implement the polish layer in `css/style.css` using tokens only: accent header treatment for the clock/greeting hero, hover states with short (120-200 ms) color/shadow transitions on buttons, chips, and the theme toggle, accent focus rings for keyboard users, accent-and-glow styling for the running timer display, strike-through and muted styling for done tasks, and styled feedback and empty-state components; no load-path animations. _Requirements: 8.6, 8.1, 8.2_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559155276
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559298331
+      }
+    ],
+    "3.2 Execute the design document's manual verification checklist items 1 through 11 in Chrome, Firefox, and one WebKit-family browser: clock seconds ticking, greeting and name persistence, timer start/stop/reset/duration and completion, task add/edit/done/delete with duplicate rejection and all sort modes persisted, quick-link normalization/duplicate rejection/removal/persistence and empty state, theme switching and OS-preference fallback, storage resilience in a private window, and the token-discipline and polish review across both themes. _Requirements: 1.1-1.6, 2.1-2.6, 3.1-3.10, 4.1-4.7, 5.1-5.3, 6.1-6.3, 7.1-7.4, 8.1-8.6_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559414872
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797559899108
+      }
+    ],
+    "3.3 Package the page as a browser extension new-tab page (manifest pointing at `index.html`) and smoke-test that it loads and persists data. _Requirements: 7.4_": [
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797560140716
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797560152603
+      },
+      {
+        "executionId": "bdf9efc1-a745-43bd-83bc-7c012c0315bf",
+        "chatSessionId": "sess_261085f4-121e-414f-9805-6d45d4399a3d",
+        "timestamp": 1797560295048
+      }
+    ]
+  }
+}

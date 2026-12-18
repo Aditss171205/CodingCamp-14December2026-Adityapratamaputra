@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Todo List Life Dashboard",
+  "version": "1.0.0",
+  "description": "A clock, focus timer, task list, and quick-links start page for the browser's new tab.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "todo-list-life-dashboard@codingcamp.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
